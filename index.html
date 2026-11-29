@@ -202,6 +202,110 @@
             transition: color 0.35s ease;
         }
 
+        /* Decorative shapes */
+        .decor-shapes {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .decor-shape {
+            position: absolute;
+            display: block;
+            width: var(--shape-size, 2rem);
+            height: var(--shape-size, 2rem);
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            color: var(--olive-light);
+            opacity: 0;
+        }
+
+        .decor-shapes.is-visible .decor-shape {
+            animation: shapeFadeIn 1.4s ease-out var(--shape-delay, 0ms) both;
+        }
+
+        .decor-flower {
+            position: absolute;
+            display: block;
+            width: var(--flower-size, 3.5rem);
+            height: var(--flower-size, 3.5rem);
+            color: var(--olive-light);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .decor-shapes.is-visible .decor-flower {
+            animation: shapeFadeIn 1.4s ease-out var(--shape-delay, 0ms) both;
+        }
+
+        .decor-flower--burgundy {
+            color: var(--burgundy-light);
+        }
+
+        .decor-shape--burgundy {
+            color: var(--burgundy-light);
+        }
+
+        .decor-shapes ~ * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .decor-shape--diamond {
+            border-radius: 0.25rem;
+            transform: rotate(45deg);
+        }
+
+        .decor-shape--petal {
+            width: calc(var(--shape-size, 2rem) * 0.7);
+            height: var(--shape-size, 2rem);
+            border-radius: 50% 50% 0 50%;
+            color: var(--olive-light);
+            transform: rotate(35deg);
+        }
+
+        @keyframes shapeFadeIn {
+            from { opacity: 0; scale: 0.6; }
+            to { opacity: 0.5; scale: 1; }
+        }
+
+        .text-fade-in {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        .text-fade-in.is-visible {
+            animation: textFadeIn 0.8s ease-out both;
+        }
+
+        @keyframes textFadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .decor-shape,
+            .decor-flower {
+                opacity: 0.35;
+            }
+
+            .decor-shapes.is-visible .decor-shape,
+            .decor-shapes.is-visible .decor-flower {
+                animation: none;
+            }
+
+            .text-fade-in {
+                opacity: 1;
+                transform: none;
+            }
+
+            .text-fade-in.is-visible {
+                animation: none;
+            }
+        }
+
         /* Mouse Scroll Animation */
         .mouse-animation {
             width: 26px;
@@ -419,6 +523,20 @@
 
 <body>
 
+    <svg aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden;">
+        <symbol id="decorative-flower" viewBox="0 0 64 64">
+            <g fill="none" stroke="currentColor" stroke-width="1.7">
+                <ellipse cx="32" cy="15" rx="8" ry="13"/>
+                <ellipse cx="32" cy="15" rx="8" ry="13" transform="rotate(60 32 32)"/>
+                <ellipse cx="32" cy="15" rx="8" ry="13" transform="rotate(120 32 32)"/>
+                <ellipse cx="32" cy="15" rx="8" ry="13" transform="rotate(180 32 32)"/>
+                <ellipse cx="32" cy="15" rx="8" ry="13" transform="rotate(240 32 32)"/>
+                <ellipse cx="32" cy="15" rx="8" ry="13" transform="rotate(300 32 32)"/>
+                <circle cx="32" cy="32" r="4" fill="currentColor"/>
+            </g>
+        </symbol>
+    </svg>
+
     <!-- ==================== 1. WELCOME COVER SCREEN ==================== -->
     <div id="welcome-screen" class="welcome-banner bg-light-dark">
         <!-- EDIT: Ganti URL foto background sampul di bawah ini -->
@@ -482,6 +600,15 @@
                 <section id="home" class="bg-light-dark position-relative overflow-hidden p-0 m-0">
                     <img src="https://cdn.jsdelivr.net/gh/viper08-prog/wedding-invitation@main/bg-image.jpg"
                          alt="bg" class="position-absolute opacity-25 top-50 start-50 translate-middle bg-cover-home">
+                    <div class="decor-shapes" aria-hidden="true">
+                        <span class="decor-shape decor-shape--burgundy" style="--shape-size: 4.5rem; --shape-delay: 0ms; top: 12%; left: 8%;"></span>
+                        <span class="decor-shape decor-shape--diamond decor-shape--burgundy" style="--shape-size: 1.5rem; --shape-delay: 180ms; top: 22%; right: 12%;"></span>
+                        <span class="decor-shape decor-shape--petal" style="--shape-size: 2rem; --shape-delay: 360ms; bottom: 17%; left: 15%;"></span>
+                        <span class="decor-shape" style="--shape-size: 2.5rem; --shape-delay: 540ms; bottom: 12%; right: 9%;"></span>
+                        <svg class="decor-flower decor-flower--burgundy" style="--flower-size: 3.5rem; --shape-delay: 220ms; top: 43%; right: 5%;" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                            <use href="#decorative-flower"></use>
+                        </svg>
+                    </div>
 
                     <div class="position-relative text-center px-3 py-4">
                         <h1 class="font-esthetic pt-4 pb-3 fw-medium" style="font-size: 2.6rem;">Wedding Invitation</h1>
@@ -521,7 +648,12 @@
                 </div>
 
                 <!-- SECTION: BRIDE & GROOM -->
-                <section class="bg-white-black text-center px-3 py-4" id="bride">
+                <section class="bg-white-black text-center px-3 py-4 position-relative overflow-hidden" id="bride">
+                    <div class="decor-shapes" aria-hidden="true">
+                        <span class="decor-shape decor-shape--petal" style="--shape-size: 2.5rem; --shape-delay: 0ms; top: 8%; left: 7%;"></span>
+                        <span class="decor-shape decor-shape--diamond decor-shape--burgundy" style="--shape-size: 1.25rem; --shape-delay: 180ms; top: 19%; right: 9%;"></span>
+                        <span class="decor-shape decor-shape--burgundy" style="--shape-size: 3.5rem; --shape-delay: 360ms; bottom: 8%; right: 7%;"></span>
+                    </div>
                     <h2 class="font-arabic py-3 m-0" style="font-size: 2rem;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</h2>
                     <h2 class="font-esthetic py-3 m-0" style="font-size: 2.3rem;">Assalamualaikum Warahmatullahi Wabarakatuh</h2>
                     <p class="pb-4 px-2 m-0" style="font-size: 0.95rem;">
@@ -581,8 +713,14 @@
                 </div>
 
                 <!-- SECTION: QURAN QUOTE -->
-                <section class="bg-light-dark text-center px-3 py-4">
-                    <div class="bg-card-theme rounded-4 shadow p-4">
+                <section class="bg-light-dark text-center px-3 py-4 position-relative overflow-hidden">
+                    <div class="bg-card-theme rounded-4 shadow p-4 position-relative overflow-hidden">
+                        <div class="decor-shapes" aria-hidden="true">
+                            <svg class="decor-flower decor-flower--burgundy" style="--flower-size: 3rem; --shape-delay: 0ms; top: 5%; right: 5%;" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                                <use href="#decorative-flower"></use>
+                            </svg>
+                            <span class="decor-shape decor-shape--petal" style="--shape-size: 2rem; --shape-delay: 180ms; bottom: 10%; left: 7%;"></span>
+                        </div>
                         <p class="font-arabic fs-5 mb-3">
                             وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً
                         </p>
@@ -601,7 +739,15 @@
                 </div>
 
                 <!-- SECTION: WEDDING DATE & COUNTDOWN -->
-                <section class="bg-white-black text-center px-3 py-4" id="wedding-date">
+                <section class="bg-white-black text-center px-3 py-4 position-relative overflow-hidden" id="wedding-date">
+                    <div class="decor-shapes" aria-hidden="true">
+                        <span class="decor-shape decor-shape--burgundy" style="--shape-size: 3.5rem; --shape-delay: 0ms; top: 8%; left: 7%;"></span>
+                        <svg class="decor-flower" style="--flower-size: 3.5rem; --shape-delay: 180ms; top: 12%; right: 5%;" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                            <use href="#decorative-flower"></use>
+                        </svg>
+                        <span class="decor-shape decor-shape--petal" style="--shape-size: 2rem; --shape-delay: 180ms; top: 34%; right: 7%;"></span>
+                        <span class="decor-shape decor-shape--diamond decor-shape--burgundy" style="--shape-size: 1.25rem; --shape-delay: 360ms; bottom: 8%; left: 10%;"></span>
+                    </div>
                     <h2 class="font-esthetic py-3 m-0" style="font-size: 2.5rem;">Happy Moment</h2>
 
                     <!-- Countdown Box (Signature dewanakl/undangan pill border) -->
@@ -671,7 +817,14 @@
 
                 <!-- SECTION: GALLERY -->
                 <section class="bg-light-dark text-center px-3 py-4" id="gallery">
-                    <div class="bg-card-theme rounded-4 shadow p-3">
+                    <div class="bg-card-theme rounded-4 shadow p-3 position-relative overflow-hidden">
+                        <div class="decor-shapes" aria-hidden="true">
+                            <span class="decor-shape decor-shape--petal" style="--shape-size: 2rem; --shape-delay: 0ms; top: 8%; left: 5%;"></span>
+                            <svg class="decor-flower decor-flower--burgundy" style="--flower-size: 3rem; --shape-delay: 180ms; top: 4%; right: 5%;" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                                <use href="#decorative-flower"></use>
+                            </svg>
+                            <span class="decor-shape decor-shape--burgundy" style="--shape-size: 2.5rem; --shape-delay: 360ms; bottom: 8%; right: 5%;"></span>
+                        </div>
                         <h2 class="font-esthetic py-3 m-0" style="font-size: 2.5rem;">Gallery</h2>
 
                         <!-- Bootstrap Carousel -->
@@ -719,7 +872,12 @@
                     </p>
 
                     <!-- EDIT: Rekening 1 -->
-                    <div class="bg-card-theme rounded-4 shadow p-4 mb-3">
+                    <div class="bg-card-theme rounded-4 shadow p-4 mb-3 position-relative overflow-hidden">
+                        <div class="decor-shapes" aria-hidden="true">
+                            <svg class="decor-flower decor-flower--burgundy" style="--flower-size: 3rem; --shape-delay: 0ms; top: 5%; right: 4%;" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                                <use href="#decorative-flower"></use>
+                            </svg>
+                        </div>
                         <p class="fw-bold mb-1 text-uppercase small" style="letter-spacing: 0.12em;">Bank BCA</p>
                         <p class="fs-4 fw-bold mb-1" id="rek-1">1234567890</p>
                         <p class="small opacity-75 mb-3">Account name: Arif Budi Apriyanto</p>
@@ -729,7 +887,12 @@
                     </div>
 
                     <!-- EDIT: Rekening 2 -->
-                    <div class="bg-card-theme rounded-4 shadow p-4 mb-2">
+                    <div class="bg-card-theme rounded-4 shadow p-4 mb-2 position-relative overflow-hidden">
+                        <div class="decor-shapes" aria-hidden="true">
+                            <svg class="decor-flower" style="--flower-size: 3rem; --shape-delay: 180ms; bottom: 6%; left: 4%;" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                                <use href="#decorative-flower"></use>
+                            </svg>
+                        </div>
                         <p class="fw-bold mb-1 text-uppercase small" style="letter-spacing: 0.12em;">Bank Mandiri</p>
                         <p class="fs-4 fw-bold mb-1" id="rek-2">0987654321</p>
                         <p class="small opacity-75 mb-3">Account name: Lailan</p>
@@ -893,6 +1056,42 @@
         const navControls = document.getElementById('nav-controls');
         const bgMusic = document.getElementById('bg-music');
         const audioIcon = document.getElementById('audio-icon');
+
+        // Fade decorative shapes in when their section enters the viewport
+        const decorShapeGroups = document.querySelectorAll('.decor-shapes');
+        if ('IntersectionObserver' in window) {
+            const shapeObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            decorShapeGroups.forEach(group => shapeObserver.observe(group));
+        } else {
+            decorShapeGroups.forEach(group => group.classList.add('is-visible'));
+        }
+
+        // Fade headings and copy in as they enter the viewport
+        const textElements = document.querySelectorAll('main section h1, main section h2, main section h3, main section p');
+        textElements.forEach(element => element.classList.add('text-fade-in'));
+
+        if ('IntersectionObserver' in window) {
+            const textObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            textElements.forEach(element => textObserver.observe(element));
+        } else {
+            textElements.forEach(element => element.classList.add('is-visible'));
+        }
 
         document.getElementById('open-invitation-btn').addEventListener('click', () => {
             welcomeScreen.classList.add('opened');
